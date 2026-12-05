@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanward AI | Forward-deployed AI pods</title>
+<meta name="description" content="Vanward AI embeds a small pod inside your business, automates one workflow at a time with AI, and stays on to maintain it.">
+<meta property="og:title" content="Vanward AI | Forward-deployed AI pods">
+<meta property="og:description" content="A small pod, inside your business, automating one workflow at a time.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181b'/%3E%3Cpath d='M8 9h3.7l3.3 9.6L18.3 9H22l-5.2 14h-3.6z' fill='%23f3efe6'/%3E%3Ccircle cx='23' cy='22.5' r='2.2' fill='%23e2552a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3efe6;
+    --paper-2: #ebe6da;
+    --ink: #16181b;
+    --muted: #565a61;
+    --line: #d6cfbf;
+    --accent: #e2552a;
+    --forest: #143d33;
+    --forest-2: #1b4d41;
+    --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible, summary:focus-visible, .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3 { margin: 0; font-weight: 400; }
+  h1, h2 { font-family: var(--serif); letter-spacing: -0.01em; line-height: 1.04; }
+  h1 { font-size: clamp(2.7rem, 6.2vw, 4.9rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3.1rem); }
+  h3 { font-family: var(--sans); font-weight: 600; font-size: 1.12rem; line-height: 1.3; }
+  p { margin: 0; }
+  em { font-style: italic; }
+  .label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .skip {
+    position: absolute; left: -999px; top: 8px;
+    background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 6px; z-index: 50;
+  }
+  .skip:focus { left: 12px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 1.55rem; line-height: 1; }
+  .brand svg { width: 26px; height: 26px; flex: none; }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 0.95rem; }
+  .nav-links a { text-decoration: none; color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); color: var(--paper) !important;
+    padding: 12px 20px; border-radius: 999px;
+    font-weight: 500; font-size: 0.97rem; text-decoration: none;
+    border: 1px solid var(--ink);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { background: #2a2d31; transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--ink) !important; }
+  .btn.ghost:hover { background: var(--paper-2); }
+  .btn.small { padding: 9px 16px; font-size: 0.9rem; }
+  .btn.light { background: var(--paper); color: var(--ink) !important; border-color: var(--paper); }
+  .btn.light:hover { background: #fff; }
+
+  /* Hero */
+  .hero { padding: 84px 0 76px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  .hero h1 em { color: var(--accent); }
+  .hero .lede { margin-top: 26px; font-size: 1.2rem; color: var(--muted); max-width: 33em; }
+  .hero-cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { margin-top: 22px; font-size: 0.92rem; color: var(--muted); }
+
+  .board {
+    background: #fbf9f4; border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 1px 0 #fff inset, 0 24px 50px -30px rgba(22,24,27,.35);
+    padding: 22px 22px 18px;
+  }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .board-title { font-weight: 600; font-size: 0.98rem; }
+  .steps { list-style: none; margin: 0; padding: 6px 0 0; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 0.95rem; }
+  .steps li:last-child { border-bottom: 0; }
+  .steps .n { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+  .tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .tag.ai { background: #e3ede8; border-color: #c4d9cf; color: var(--forest); }
+  .tag.you { background: #fbe4da; border-color: #f3c3b0; color: #9a3412; }
+  .board-foot { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 88px 0; }
+  .rule { border-top: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; margin-bottom: 48px; }
+  .sec-head .label { display: block; margin-bottom: 14px; }
+  .sec-head p { color: var(--muted); font-size: 1.07rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fbf9f4; border: 1px solid var(--line); border-radius: 16px; padding: 28px 26px 26px; display: flex; flex-direction: column; }
+  .card .num { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); margin-bottom: 44px; }
+  .card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.1; margin-bottom: 12px; }
+  .card p { color: var(--muted); font-size: 0.98rem; }
+  .card ul { margin: 20px 0 0; padding: 18px 0 0; list-style: none; border-top: 1px solid var(--line); font-size: 0.93rem; }
+  .card li { padding: 4px 0 4px 18px; position: relative; }
+  .card li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 8px; height: 1px; background: var(--ink); }
+
+  .not { margin-top: 20px; border: 1px dashed #b9b19f; border-radius: 16px; padding: 22px 26px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+  .not p { color: var(--muted); font-size: 0.98rem; }
+  .not strong { color: var(--ink); font-weight: 600; }
+
+  /* Process */
+  .dark { background: var(--forest); color: var(--paper); }
+  .dark .label { color: #a9c4b9; }
+  .dark .sec-head p { color: #c5d6cf; }
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #2f6052; }
+  .stage { padding: 26px 24px 8px 0; border-right: 1px solid #2f6052; margin-right: 24px; }
+  .stage:last-child { border-right: 0; margin-right: 0; }
+  .stage .when { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: #a9c4b9; }
+  .stage h3 { font-family: var(--serif); font-weight: 400; font-size: 2.1rem; margin: 10px 0 12px; }
+  .stage p { color: #c5d6cf; font-size: 0.96rem; }
+  .stage .gate { margin-top: 18px; font-size: 0.86rem; color: var(--paper); display: flex; gap: 8px; align-items: baseline; }
+  .stage .gate::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; transform: translateY(-1px); }
+  .gate-note { margin-top: 40px; padding: 20px 24px; background: var(--forest-2); border-radius: 14px; font-size: 1.02rem; color: #e4ece8; }
+
+  /* Workflows */
+  .flows { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .flow { padding: 26px 24px 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .flow h3 { margin-bottom: 8px; }
+  .flow p { color: var(--muted); font-size: 0.95rem; }
+
+  /* Principles */
+  .two { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
+  .two > div > .label { display: block; margin-bottom: 14px; }
+  .two .intro { margin-top: 20px; color: var(--muted); font-size: 1.07rem; max-width: 26em; }
+  .plist { list-style: none; margin: 0; padding: 0; }
+  .plist li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .plist li:first-child { border-top: 1px solid var(--line); }
+  .plist .k { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); padding-top: 4px; }
+  .plist p { color: var(--muted); font-size: 0.97rem; margin-top: 4px; }
+
+  /* Background */
+  .origin { background: var(--paper-2); }
+  .origin blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.2; max-width: 24em; }
+  .origin p.after { margin-top: 22px; color: var(--muted); max-width: 40em; }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative; font-weight: 500; font-size: 1.05rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 1.2rem; color: var(--muted); }
+  details[open] summary::after { content: "\2212"; }
+  details p { padding: 0 40px 22px 0; color: var(--muted); max-width: 46em; }
+
+  /* Contact */
+  .contact { background: var(--ink); color: var(--paper); padding: 96px 0; }
+  .contact .label { color: #a3a7ad; display: block; margin-bottom: 16px; }
+  .contact h2 { max-width: 14em; }
+  .contact p { margin-top: 20px; color: #c2c5ca; max-width: 34em; font-size: 1.08rem; }
+  .contact .hero-cta { margin-top: 32px; }
+  .contact .mail { font-family: var(--mono); font-size: 0.95rem; color: #c2c5ca; align-self: center; }
+
+  footer { background: var(--ink); color: #8d9197; border-top: 1px solid #2c2f34; padding: 26px 0 34px; font-size: 0.88rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: #c2c5ca; text-decoration: none; }
+  footer a:hover { color: var(--paper); }
+
+  @media (max-width: 940px) {
+    .hero { padding: 56px 0 60px; }
+    .hero-grid, .sec-head, .two { grid-template-columns: 1fr; gap: 36px; }
+    .sec-head { align-items: start; margin-bottom: 36px; gap: 18px; }
+    .cards { grid-template-columns: 1fr; }
+    .card .num { margin-bottom: 22px; }
+    .stages { grid-template-columns: 1fr 1fr; }
+    .stage { border-right: 0; margin-right: 0; padding-right: 20px; padding-bottom: 26px; border-bottom: 1px solid #2f6052; }
+    .flows { grid-template-columns: 1fr 1fr; }
+    section { padding: 64px 0; }
+    .nav-links a:not(.btn) { display: none; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .stages, .flows { grid-template-columns: 1fr; }
+    .not { grid-template-columns: 1fr; gap: 8px; }
+    .steps li { grid-template-columns: 22px 1fr auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Vanward AI home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#16181b"/><path d="M8 9h3.7l3.3 9.6L18.3 9H22l-5.2 14h-3.6z" fill="#f3efe6"/><circle cx="23" cy="22.5" r="2.2" fill="#e2552a"/></svg>
+      Vanward AI
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">How we work</a>
+      <a href="#workflows">Workflows</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn small" href="#contact">Book an audit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="label">Forward-deployed AI pods</span>
+        <h1 style="margin-top:18px">A small pod, inside your business, automating <em>one workflow</em> at a time.</h1>
+        <p class="lede">Vanward AI works from inside your operations. We find the workflow that costs you the most time, build an AI system that runs it, and stay on to keep it running.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contact">Book a workflow audit</a>
+          <a class="btn ghost" href="#process">See how we work</a>
+        </div>
+        <p class="hero-note">Fixed price per stage. You own everything we build.</p>
+      </div>
+
+      <aside class="board" aria-label="Illustration of an automated workflow">
+        <div class="board-head">
+          <span class="board-title">Returns inbox</span>
+          <span class="label">Example workflow</span>
+        </div>
+        <ol class="steps">
+          <li><span class="n">01</span><span>Customer email is read and sorted</span><span class="tag ai">AI</span></li>
+          <li><span class="n">02</span><span>Order is found in your store</span><span class="tag ai">AI</span></li>
+          <li><span class="n">03</span><span>Request is checked against your policy</span><span class="tag ai">AI</span></li>
+          <li><span class="n">04</span><span>Reply and refund are drafted</span><span class="tag ai">AI</span></li>
+          <li><span class="n">05</span><span>Your team approves or edits</span><span class="tag you">You</span></li>
+        </ol>
+        <p class="board-foot">An illustration of the kind of system a pod builds, with a person approving the result.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="services" class="rule">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">Services</span>
+          <h2>Three things, done properly.</h2>
+        </div>
+        <p>We keep the offer narrow on purpose. Every engagement is a pod that owns a result, an AI system that does real work, and a care plan that keeps it working.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>Forward-deployed pods</h3>
+          <p>A small senior team that joins your channels, learns how the work really gets done, and ships inside your tools. The pod answers for the outcome, and we manage it ourselves.</p>
+          <ul>
+            <li>Sits in your Slack, inbox and stand-ups</li>
+            <li>Maps the workflow with the people who run it</li>
+            <li>Ships working software every week</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>AI solutions</h3>
+          <p>Systems built around one workflow and the people who use it: agents, document processing, assistants and the integrations that connect them to what you already run.</p>
+          <ul>
+            <li>AI agents for repeat operational work</li>
+            <li>Document intake and data extraction</li>
+            <li>Connections to your store, CRM and helpdesk</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Maintenance</h3>
+          <p>AI systems drift as your business, your data and the models change. A monthly care plan keeps what we built accurate, monitored and up to date.</p>
+          <ul>
+            <li>Monitoring and quality checks</li>
+            <li>Model and prompt updates</li>
+            <li>Fixes and small improvements each month</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="not">
+        <span class="label">What we are not</span>
+        <p><strong>We are not a staffing agency.</strong> We don't rent out engineers by the hour or place people under your managers. You get a pod that takes a workflow from problem to running system, and answers for the result.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">How we work</span>
+          <h2>Four stages. A decision after each one.</h2>
+        </div>
+        <p>You never sign up for a long project on faith. Each stage has a fixed price, a clear deliverable, and a point where you choose what happens next.</p>
+      </div>
+
+      <div class="stages">
+        <div class="stage">
+          <span class="when">About 1 week</span>
+          <h3>Audit</h3>
+          <p>We sit with your team, map the candidate workflows, and rank them by time saved, risk and effort.</p>
+          <p class="gate">You pick the workflow to automate first.</p>
+        </div>
+        <div class="stage">
+          <span class="when">2 to 4 weeks</span>
+          <h3>Pilot</h3>
+          <p>The pod builds a working version and puts it in front of the people who do the job today.</p>
+          <p class="gate">You see it run on real work before you commit further.</p>
+        </div>
+        <div class="stage">
+          <span class="when">As needed</span>
+          <h3>Rollout</h3>
+          <p>We harden it, connect the remaining systems, train your team, and measure it against the number we agreed.</p>
+          <p class="gate">You decide whether to add the next workflow.</p>
+        </div>
+        <div class="stage">
+          <span class="when">Monthly</span>
+          <h3>Care</h3>
+          <p>We monitor, update and improve the system so it keeps performing as things change around it.</p>
+          <p class="gate">Cancel any month. The system stays yours.</p>
+        </div>
+      </div>
+
+      <p class="gate-note">At every gate you can continue, change direction or stop. Whatever has been built up to that point is yours to keep.</p>
+    </div>
+  </section>
+
+  <section id="workflows">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">Workflows we take on</span>
+          <h2>Repetitive work with clear rules is where AI pays back first.</h2>
+        </div>
+        <p>These are typical starting points. The audit tells us which one is worth doing first in your business.</p>
+      </div>
+
+      <div class="flows">
+        <div class="flow"><h3>Support inbox</h3><p>Sort incoming messages, draft replies in your voice, and route the hard ones to the right person.</p></div>
+        <div class="flow"><h3>Returns and refunds</h3><p>Look up the order, check it against policy, and prepare the reply and refund for approval.</p></div>
+        <div class="flow"><h3>Document intake</h3><p>Pull the fields you need out of invoices, forms and contracts, and send them to your systems.</p></div>
+        <div class="flow"><h3>Product content</h3><p>Write and update listings, descriptions and catalog data to a consistent standard.</p></div>
+        <div class="flow"><h3>Reporting</h3><p>Gather numbers from the tools you already use and turn them into a weekly summary people read.</p></div>
+        <div class="flow"><h3>Lead follow-up</h3><p>Answer new enquiries quickly, ask the qualifying questions, and book the call.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="wrap two">
+      <div>
+        <span class="label">How we build</span>
+        <h2>Rules we hold ourselves to.</h2>
+        <p class="intro">They exist to protect you if we ever part ways, and to keep the work honest while we are together.</p>
+      </div>
+      <ul class="plist">
+        <li><span class="k">A</span><div><h3>Built in your systems</h3><p>We work in your accounts and your tools, under your security rules. Nothing depends on a platform only we control.</p></div></li>
+        <li><span class="k">B</span><div><h3>You own it from day one</h3><p>Code, prompts, documentation and data belong to you from the first commit.</p></div></li>
+        <li><span class="k">C</span><div><h3>A person stays in the loop</h3><p>Anything that touches a customer or money gets a human approval step until you choose to remove it.</p></div></li>
+        <li><span class="k">D</span><div><h3>Measured against one number</h3><p>Before we build, we agree what success means: hours saved, response time, error rate. Then we report against it.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="origin">
+    <div class="wrap">
+      <span class="label" style="display:block;margin-bottom:22px">Where we come from</span>
+      <blockquote>We learned to build software in game development, where a product is live every day and its users tell you at once when something breaks.</blockquote>
+      <p class="after">That habit carries over: ship something small, watch real people use it, fix it fast, and keep looking after it once it is out.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap two">
+      <div>
+        <span class="label">Questions</span>
+        <h2>Before you get in touch.</h2>
+      </div>
+      <div>
+        <details>
+          <summary>What is a forward-deployed pod?</summary>
+          <p>A small team that works from inside your business instead of from a brief. It joins your channels, talks to the people doing the work, and builds in your tools until the workflow runs on its own.</p>
+        </details>
+        <details>
+          <summary>Can we hire your engineers to work under our own managers?</summary>
+          <p>No. We don't do staff augmentation. A pod is managed by us and is responsible for a result, which is how we can price by stage.</p>
+        </details>
+        <details>
+          <summary>What do you need from us to start?</summary>
+          <p>One person who owns the workflow, a few hours with the people who run it, and access to the tools involved. The audit takes about a week.</p>
+        </details>
+        <details>
+          <summary>Which AI models do you use?</summary>
+          <p>Whichever fits the job. We build so the model can be swapped later without rebuilding the system around it.</p>
+        </details>
+        <details>
+          <summary>What happens after launch?</summary>
+          <p>You can run it yourselves with our handover documentation, or keep us on a monthly care plan for monitoring, updates and improvements.</p>
+        </details>
+        <details>
+          <summary>Who owns what you build?</summary>
+          <p>You do. Code, prompts and documentation live in your accounts from the start.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="label">Start here</span>
+    <h2>Tell us about one workflow that eats your team's week.</h2>
+    <p>We'll reply with whether we think it can be automated, and what an audit would involve.</p>
+    <div class="hero-cta">
+      <!-- CONTACT: replace this note with a mailto button once the company address exists -->
+      <span class="mail">Our contact address is being set up. Please check back shortly.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vanward AI</span>
+    <span><a href="#services">Services</a> &nbsp;·&nbsp; <a href="#process">How we work</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></span>
+  </div>
+</footer>
+</body>
+</html>
