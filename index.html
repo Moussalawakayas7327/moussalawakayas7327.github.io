@@ -8,21 +8,22 @@
 <meta property="og:title" content="Vanward AI | Forward-deployed AI pods">
 <meta property="og:description" content="A small pod, inside your business, automating one workflow at a time.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f3efe6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181b'/%3E%3Cpath d='M8 9h3.7l3.3 9.6L18.3 9H22l-5.2 14h-3.6z' fill='%23f3efe6'/%3E%3Ccircle cx='23' cy='22.5' r='2.2' fill='%23e2552a'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f7f7fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315132b'/%3E%3Cpath d='M8 9h3.7l3.3 9.6L18.3 9H22l-5.2 14h-3.6z' fill='%23f7f7fb'/%3E%3Ccircle cx='23' cy='22.5' r='2.2' fill='%23c8f25a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f3efe6;
-    --paper-2: #ebe6da;
-    --ink: #16181b;
-    --muted: #565a61;
-    --line: #d6cfbf;
-    --accent: #e2552a;
-    --forest: #143d33;
-    --forest-2: #1b4d41;
+    --paper: #f7f7fb;
+    --paper-2: #eeeef6;
+    --ink: #15132b;
+    --muted: #5a5873;
+    --line: #dcdcea;
+    --accent: #5b3df5;
+    --pop: #c8f25a;
+    --deep: #1b1547;
+    --deep-2: #261d63;
     --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
     --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -82,14 +83,14 @@
   .nav-links a:hover { color: var(--ink); }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
-    background: var(--ink); color: var(--paper) !important;
+    background: var(--accent); color: #fff !important;
     padding: 12px 20px; border-radius: 999px;
     font-weight: 500; font-size: 0.97rem; text-decoration: none;
-    border: 1px solid var(--ink);
+    border: 1px solid var(--accent);
     transition: transform .15s ease, background .15s ease;
   }
-  .btn:hover { background: #2a2d31; transform: translateY(-1px); }
-  .btn.ghost { background: transparent; color: var(--ink) !important; }
+  .btn:hover { background: #4a2fe0; transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--ink) !important; border-color: var(--ink); }
   .btn.ghost:hover { background: var(--paper-2); }
   .btn.small { padding: 9px 16px; font-size: 0.9rem; }
   .btn.light { background: var(--paper); color: var(--ink) !important; border-color: var(--paper); }
@@ -104,8 +105,8 @@
   .hero-note { margin-top: 22px; font-size: 0.92rem; color: var(--muted); }
 
   .board {
-    background: #fbf9f4; border: 1px solid var(--line); border-radius: 16px;
-    box-shadow: 0 1px 0 #fff inset, 0 24px 50px -30px rgba(22,24,27,.35);
+    background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 1px 0 #fff inset, 0 24px 50px -30px rgba(27,21,71,.30);
     padding: 22px 22px 18px;
   }
   .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
@@ -115,8 +116,8 @@
   .steps li:last-child { border-bottom: 0; }
   .steps .n { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
   .tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
-  .tag.ai { background: #e3ede8; border-color: #c4d9cf; color: var(--forest); }
-  .tag.you { background: #fbe4da; border-color: #f3c3b0; color: #9a3412; }
+  .tag.ai { background: #ebe8ff; border-color: #cfc8fb; color: #3a23c9; }
+  .tag.you { background: #eef9cf; border-color: #cfe690; color: #45590a; }
   .board-foot { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
 
   /* Sections */
@@ -127,7 +128,7 @@
   .sec-head p { color: var(--muted); font-size: 1.07rem; }
 
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .card { background: #fbf9f4; border: 1px solid var(--line); border-radius: 16px; padding: 28px 26px 26px; display: flex; flex-direction: column; }
+  .card { background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 28px 26px 26px; display: flex; flex-direction: column; }
   .card .num { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); margin-bottom: 44px; }
   .card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.1; margin-bottom: 12px; }
   .card p { color: var(--muted); font-size: 0.98rem; }
@@ -135,23 +136,23 @@
   .card li { padding: 4px 0 4px 18px; position: relative; }
   .card li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 8px; height: 1px; background: var(--ink); }
 
-  .not { margin-top: 20px; border: 1px dashed #b9b19f; border-radius: 16px; padding: 22px 26px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+  .not { margin-top: 20px; border: 1px dashed #b9b8d0; border-radius: 16px; padding: 22px 26px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
   .not p { color: var(--muted); font-size: 0.98rem; }
   .not strong { color: var(--ink); font-weight: 600; }
 
   /* Process */
-  .dark { background: var(--forest); color: var(--paper); }
-  .dark .label { color: #a9c4b9; }
-  .dark .sec-head p { color: #c5d6cf; }
-  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #2f6052; }
-  .stage { padding: 26px 24px 8px 0; border-right: 1px solid #2f6052; margin-right: 24px; }
+  .dark { background: var(--deep); color: var(--paper); }
+  .dark .label { color: #b3acde; }
+  .dark .sec-head p { color: #cfcbec; }
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #3a3080; }
+  .stage { padding: 26px 24px 8px 0; border-right: 1px solid #3a3080; margin-right: 24px; }
   .stage:last-child { border-right: 0; margin-right: 0; }
-  .stage .when { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: #a9c4b9; }
+  .stage .when { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: #b3acde; }
   .stage h3 { font-family: var(--serif); font-weight: 400; font-size: 2.1rem; margin: 10px 0 12px; }
-  .stage p { color: #c5d6cf; font-size: 0.96rem; }
+  .stage p { color: #cfcbec; font-size: 0.96rem; }
   .stage .gate { margin-top: 18px; font-size: 0.86rem; color: var(--paper); display: flex; gap: 8px; align-items: baseline; }
-  .stage .gate::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; transform: translateY(-1px); }
-  .gate-note { margin-top: 40px; padding: 20px 24px; background: var(--forest-2); border-radius: 14px; font-size: 1.02rem; color: #e4ece8; }
+  .stage .gate::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pop); flex: none; transform: translateY(-1px); }
+  .gate-note { margin-top: 40px; padding: 20px 24px; background: var(--deep-2); border-radius: 14px; font-size: 1.02rem; color: #e9e7fa; }
 
   /* Workflows */
   .flows { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
@@ -185,15 +186,15 @@
 
   /* Contact */
   .contact { background: var(--ink); color: var(--paper); padding: 96px 0; }
-  .contact .label { color: #a3a7ad; display: block; margin-bottom: 16px; }
+  .contact .label { color: #a5a3bd; display: block; margin-bottom: 16px; }
   .contact h2 { max-width: 14em; }
-  .contact p { margin-top: 20px; color: #c2c5ca; max-width: 34em; font-size: 1.08rem; }
+  .contact p { margin-top: 20px; color: #c6c4dc; max-width: 34em; font-size: 1.08rem; }
   .contact .hero-cta { margin-top: 32px; }
-  .contact .mail { font-family: var(--mono); font-size: 0.95rem; color: #c2c5ca; align-self: center; }
+  .contact .mail { font-family: var(--mono); font-size: 0.95rem; color: #c6c4dc; align-self: center; }
 
-  footer { background: var(--ink); color: #8d9197; border-top: 1px solid #2c2f34; padding: 26px 0 34px; font-size: 0.88rem; }
+  footer { background: var(--ink); color: #8f8da8; border-top: 1px solid #2b2850; padding: 26px 0 34px; font-size: 0.88rem; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  footer a { color: #c2c5ca; text-decoration: none; }
+  footer a { color: #c6c4dc; text-decoration: none; }
   footer a:hover { color: var(--paper); }
 
   @media (max-width: 940px) {
@@ -203,7 +204,7 @@
     .cards { grid-template-columns: 1fr; }
     .card .num { margin-bottom: 22px; }
     .stages { grid-template-columns: 1fr 1fr; }
-    .stage { border-right: 0; margin-right: 0; padding-right: 20px; padding-bottom: 26px; border-bottom: 1px solid #2f6052; }
+    .stage { border-right: 0; margin-right: 0; padding-right: 20px; padding-bottom: 26px; border-bottom: 1px solid #3a3080; }
     .flows { grid-template-columns: 1fr 1fr; }
     section { padding: 64px 0; }
     .nav-links a:not(.btn) { display: none; }
@@ -227,7 +228,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Vanward AI home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#16181b"/><path d="M8 9h3.7l3.3 9.6L18.3 9H22l-5.2 14h-3.6z" fill="#f3efe6"/><circle cx="23" cy="22.5" r="2.2" fill="#e2552a"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15132b"/><path d="M8 9h3.7l3.3 9.6L18.3 9H22l-5.2 14h-3.6z" fill="#f7f7fb"/><circle cx="23" cy="22.5" r="2.2" fill="#c8f25a"/></svg>
       Vanward AI
     </a>
     <nav class="nav-links" aria-label="Main">
