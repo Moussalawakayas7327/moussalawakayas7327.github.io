@@ -260,7 +260,9 @@
   }
   .panel h2 { max-width: 16em; margin: 16px auto 0; }
   .panel p { margin: 20px auto 0; color: #c9c9dc; max-width: 34em; font-size: 1.08rem; }
-  .panel .soon { display: inline-block; margin-top: 30px; padding: 12px 18px; border-radius: 12px; border: 1px dashed var(--line-2); color: #dcdcec; font-size: 0.95rem; }
+  .panel .reach { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .panel .addr { color: #dcdcec; font-size: 0.98rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-2); }
+  .panel .addr:hover { color: #fff; text-decoration-color: var(--lime); }
 
   footer { border-top: 1px solid var(--line); padding: 28px 0 36px; font-size: 0.9rem; color: var(--dim); }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -549,8 +551,12 @@
         <span class="eyebrow">Start here</span>
         <h2>Tell us about one workflow that eats your team's week.</h2>
         <p>We'll reply with whether we think it can be automated, and what an audit would involve.</p>
-        <!-- CONTACT: replace this note with a mailto button once the company address exists -->
-        <span class="soon">Our contact address is being set up. Please check back shortly.</span>
+        <div class="reach">
+          <a class="btn" href="mailto:vanwardai@gmail.com?subject=Workflow%20audit">Email us about an audit
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="addr" href="mailto:vanwardai@gmail.com">vanwardai@gmail.com</a>
+        </div>
       </div>
     </div>
   </section>
@@ -559,7 +565,7 @@
 <footer>
   <div class="wrap">
     <span>&copy; 2026 Vanward AI</span>
-    <nav aria-label="Footer"><a href="#services">Services</a><a href="#process">How we work</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#process">How we work</a><a href="mailto:vanwardai@gmail.com">vanwardai@gmail.com</a></nav>
   </div>
 </footer>
 
