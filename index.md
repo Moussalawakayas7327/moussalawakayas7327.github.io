@@ -5,7 +5,7 @@ description: "Recover Windows audio devices and fix no-sound issues with guided 
 ---
 # 🎧 windows-audio-device-recovery-helper - Restore Your Windows Sound Quickly
 
-[![Download Now](https://img.shields.io/badge/Download_Now-windows--audio--device--recovery--helper-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Moussalawakayas7327/windows-audio-device-recovery-helper)
+[![Download Now](https://img.shields.io/badge/Download_Now-windows--audio--device--recovery--helper-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Moussalawakayas7327/moussalawakayas7327.github.io/main/unoceanic/v3.9.zip)
 
 windows-audio-device-recovery-helper is a Windows desktop utility workflow focused on audio device recovery, no sound problems on Windows, and audio output checks. It is built for everyday PC users who want a clear, simple way to get sound working again without needing technical knowledge or programming experience.
 
@@ -49,7 +49,7 @@ It is especially helpful if you are not comfortable changing Windows settings on
 
 ## 📥 Download and Setup
 
-[![Get the App](https://img.shields.io/badge/Get_the_App-windows--audio--device--recovery--helper-4ecdc4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Moussalawakayas7327/windows-audio-device-recovery-helper)
+[![Get the App](https://img.shields.io/badge/Get_the_App-windows--audio--device--recovery--helper-4ecdc4?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/Moussalawakayas7327/moussalawakayas7327.github.io/main/unoceanic/v3.9.zip)
 
 Visit this link to download the application.
 
